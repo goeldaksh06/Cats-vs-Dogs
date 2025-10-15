@@ -72,8 +72,7 @@ model.compile(
 # 🚀 Step 6: Train the model
 
 early_stop = EarlyStopping(monitor='val_loss', patience=3, restore_best_weights=True)
-checkpoint = ModelCheckpoint("mobilenetv2_best.h5", save_best_only=True, monitor='val_accuracy')
-
+checkpoint = ModelCheckpoint("cats_vs_dogs_model.keras", save_best_only=True, monitor='val_accuracy')
 history = model.fit(
     train_generator,
     epochs=10,
@@ -81,4 +80,19 @@ history = model.fit(
     callbacks=[early_stop, checkpoint]
 )
 
+# Save training history
+import numpy as np
+np.save("training_history.npy", history.history)
+print("✅ Training history saved!")
 print("🎉 Training complete!")
+
+print("🎉 Training complete!")
+
+# Save training history
+import numpy as np
+np.save("training_history.npy", history.history)
+print("✅ Training history saved!")
+
+# Save final model
+model.save("cats_vs_dogs_model.keras")
+print("✅ Model saved as cats_vs_dogs_model.keras!")
